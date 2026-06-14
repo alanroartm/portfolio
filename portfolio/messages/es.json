@@ -1,0 +1,12 @@
+{
+  "nav": {
+    "projects": "Proyectos",
+    "skills": "Habilidades",
+    "about": "Sobre Mí",
+    "contact": "Contacto"
+  },
+  "home": {
+    "title": "YOUR NAME",
+    "subtitle": "Portafolio de Ingeniería"
+  }
+}

@@ -1,26 +1,108 @@
 @import "tailwindcss";
+@import "tailwindcss/preflight";
+@tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --font-heading: 'Press Start 2P', monospace;
+  --font-body: 'Silkscreen', monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border-radius: 0 !important;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html, body {
+  background-color: #000000;
+  color: #ffffff;
+  font-family: var(--font-body);
+  cursor: crosshair;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+}
+
+a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+img {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Pixel border utility */
+.pixel-border {
+  border: 2px solid #ffffff;
+}
+
+/* Inverted hover utility */
+.pixel-btn {
+  border: 2px solid #ffffff;
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-heading);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  background: #000000;
+  color: #ffffff;
+  cursor: crosshair;
+  transition: background 0.1s, color 0.1s;
+  display: inline-block;
+}
+
+.pixel-btn:hover {
+  background: #ffffff;
+  color: #000000;
+}
+
+/* Day mode overrides */
+html.light {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+html.light body {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+html.light .pixel-btn {
+  background: #ffffff;
+  color: #000000;
+  border-color: #000000;
+}
+
+html.light .pixel-btn:hover {
+  background: #000000;
+  color: #ffffff;
+}
+
+html.light .pixel-border {
+  border-color: #000000;
+}
+.pixel-link {
+  background: transparent;
+  color: currentColor;
+  transition: background 0.1s, color 0.1s;
+}
+
+.pixel-link:hover {
+  background: #ffffff;
+  color: #000000;
+}
+
+html.light .pixel-link:hover {
+  background: #000000;
+  color: #ffffff;
+}
+html.light a {
+  color: #000000;
+}
+html.light h1 {
+  color: #000000;
 }

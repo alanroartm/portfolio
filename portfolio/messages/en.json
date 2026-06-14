@@ -1,0 +1,12 @@
+{
+  "nav": {
+    "projects": "projects",
+    "skills": "skills",
+    "about": "about",
+    "contact": "contact"
+  },
+  "home": {
+    "title": "alan Roar",
+    "subtitle": "mecatronics portfolio"
+  }
+}
