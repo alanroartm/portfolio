@@ -106,3 +106,11 @@ html.light a {
 html.light h1 {
   color: #000000;
 }
+/* Dropdown background matches page */
+html.dark header div {
+  background-color: #000000;
+}
+
+html.light header div {
+  background-color: #ffffff;
+}
