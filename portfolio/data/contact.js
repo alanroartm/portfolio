@@ -1,4 +1,6 @@
 export const contact = {
-  email: "you@email.com",
-  linkedin: "https://linkedin.com/in/yourhandle"
+  email1: "you@email.com",
+  email2: "you@anotheremail.com",
+  linkedin: "https://linkedin.com/in/yourhandle",
+  github: "https://github.com/yourhandle",
 }
