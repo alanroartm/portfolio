@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useTheme } from 'next-themes'
 import { usePathname, useRouter } from 'next/navigation'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 export default function Navbar({ locale }) {
   const { theme, setTheme } = useTheme()
@@ -26,6 +26,25 @@ export default function Navbar({ locale }) {
   function closeMenu() {
     setMenuOpen(false)
   }
+
+  {/*comet animation */}
+  const [showComet, setShowComet] = useState(false)
+
+useEffect(() => {
+  function triggerComet() {
+    setShowComet(true)
+    setTimeout(() => setShowComet(false), 1600)
+  }
+
+  // First trigger after 3 seconds, then every 20 seconds
+  const initial = setTimeout(() => {
+    triggerComet()
+    const interval = setInterval(triggerComet, 20000)
+    return () => clearInterval(interval)
+  }, 3000)
+
+  return () => clearTimeout(initial)
+}, [])
 
   const translations = {
     en: {
@@ -90,13 +109,16 @@ export default function Navbar({ locale }) {
         )}
 
         {/* Center — Initials */}
-        <Link
-          href={`/${locale}`}
-          style={{ fontSize: '2.5rem', letterSpacing: '0.1em' }}
-          className="uppercase"
-        >
-          AR
-        </Link>
+<div style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+  <Link
+    href={`/${locale}`}
+    style={{ fontSize: '2.5rem', letterSpacing: '0.1em' }}
+    className="uppercase"
+  >
+    AR
+  </Link>
+  {showComet && <div className="comet" />}
+</div>
 
         {/* Right — Theme Toggle */}
         <button
@@ -108,7 +130,21 @@ export default function Navbar({ locale }) {
           {theme === 'dark' ? '☀' : '☾'}
         </button>
       </nav>
-
+{/* Invisible overlay to close menu when clicking outside */}
+{menuOpen && (
+  <div
+    onClick={closeMenu}
+    style={{
+      position: 'fixed',
+      top: 0,
+      left: 0,
+      width: '100vw',
+      height: '100vh',
+      zIndex: 40,
+      background: 'transparent',
+    }}
+  />
+)}
       {/* Dropdown Menu */}
       {menuOpen && (
         <div

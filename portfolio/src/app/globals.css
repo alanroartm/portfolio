@@ -133,3 +133,59 @@ html.dark {
 html.light {
   --box-bg: #ffffff;
 }
+
+/* Comet orbit */
+@keyframes orbit {
+  0% {
+    transform: rotate(0deg) translateX(50px);
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  95% {
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(360deg) translateX(50px);
+    opacity: 0;
+  }
+}
+
+@keyframes cometTrail {
+  0% { transform: rotate(0deg) translateX(50px) rotate(0deg); opacity: 0; }
+  5% { opacity: 1; }
+  95% { opacity: 1; }
+  100% { transform: rotate(360deg) translateX(50px) rotate(-360deg); opacity: 0; }
+}
+
+.comet {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-top: -2px;
+  margin-left: -2px;
+  pointer-events: none;
+  animation: cometTrail 1.5s linear forwards;
+}
+
+.comet::before {
+  content: '';
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: white;
+  box-shadow:
+    6px 0px 0px rgba(255,255,255,0.9),
+    12px 0px 0px rgba(255,255,255,0.6),
+    18px 0px 0px rgba(255,255,255,0.35),
+    24px 0px 0px rgba(255,255,255,0.15),
+    30px 0px 0px rgba(255,255,255,0.05);
+  border-radius: 50%;
+}
+
+html.light .comet {
+  display: none;
+}
