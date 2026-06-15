@@ -28,11 +28,14 @@ export default function ProjectsPage({ params }) {
   const p = project[locale] || project.en
 
   return (
-    <main className="min-h-screen flex flex-col px-6 py-8 gap-8">
+    <main className="min-h-screen flex flex-col py-8 gap-8" style={{ paddingLeft: '2%', paddingRight: '2%' }}>
       <Breadcrumb crumbs={[
   { label: 'Home', href: `/${locale}` },
   { label: t.title, href: `/${locale}/projects` },
 ]} />
+{/* Carousel */}
+<div className="w-full flex flex-col items-center">
+  <div className="pixel-border w-full" style={{ maxWidth: '800px' }}>
 
         <div className="pixel-border w-full">
 
@@ -80,7 +83,6 @@ export default function ProjectsPage({ params }) {
   </div>
 
 
-
         <div className="flex items-center gap-8 w-full justify-between">
           <button onClick={prev} className="pixel-btn">{t.prev}</button>
           <span style={{ fontFamily: "'Press Start 2P', monospace", fontSize: '0.5rem'}}>
@@ -89,6 +91,8 @@ export default function ProjectsPage({ params }) {
           <button onClick={next} className="pixel-btn">{t.next}</button>
         </div>
     </div>
+      </div>
+</div>
     </main>
   )
 }

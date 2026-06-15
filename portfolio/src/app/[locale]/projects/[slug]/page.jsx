@@ -32,7 +32,7 @@ export default function ProjectDetail({ params }) {
   const p = project?.[locale] || project?.en
   if (!project) {
     return (
-      <main className="min-h-screen flex flex-col px-6 py-8 gap-8">
+      <main className="min-h-screen flex flex-col py-8 gap-8" style={{ paddingLeft: '2%', paddingRight: '2%' }}>
         <Breadcrumb crumbs={[
           { label: 'Home', href: `/${locale}` },
           { label: t.projects, href: `/${locale}/projects` },
@@ -46,7 +46,7 @@ export default function ProjectDetail({ params }) {
   }
 
   return (
-    <main className="min-h-screen flex flex-col px-6 py-8 gap-8 max-w-2xl mx-auto w-full">
+    <main className="min-h-screen flex flex-col py-8 gap-8 w-full" style={{ paddingLeft: '2%', paddingRight: '2%' }}>
 
       <Breadcrumb crumbs={[
         { label: 'Home', href: `/${locale}` },
@@ -72,14 +72,16 @@ export default function ProjectDetail({ params }) {
       </div>
 
       {/* Cover Image */}
-      <div className="pixel-border w-full" style={{ aspectRatio: '16/9', position: 'relative' }}>
-        <Image
-          src={project.coverImage}
-          alt={p.title}
-          fill
-          style={{ objectFit: 'cover', imageRendering: 'pixelated' }}
-        />
-      </div>
+      <div style={{ maxWidth: '800px', width: '100%' }}>
+  <div className="pixel-border w-full" style={{ aspectRatio: '16/9', position: 'relative' }}>
+    <Image
+      src={project.coverImage}
+      alt={p.title}
+      fill
+      style={{ objectFit: 'cover', imageRendering: 'pixelated' }}
+    />
+  </div>
+</div>
 
       {/* Description */}
       <p style={{ fontFamily: "'Silkscreen', monospace", fontSize: '0.8rem', lineHeight: '1.8rem'}}>

@@ -25,7 +25,7 @@ export default function AboutPage({ params }) {
   const t = translations[locale] || translations.en
 
   return (
-    <main className="min-h-screen flex flex-col px-6 py-8 gap-8 max-w-3xl mx-auto w-full">
+    <main className="min-h-screen flex flex-col py-8 gap-8 w-full" style={{ paddingLeft: '2%', paddingRight: '2%' }}>
 
       <Breadcrumb crumbs={[
         { label: 'Home', href: `/${locale}` },
@@ -38,7 +38,7 @@ export default function AboutPage({ params }) {
 
       {/* Resume Link */}
       <a
-        href="/resume.pdf"
+        href="/resume-Alan_Roar_Torres_Morales.pdf"
         target="_blank"
         rel="noopener noreferrer"
         style={{
@@ -87,7 +87,18 @@ export default function AboutPage({ params }) {
         {/* Clear float */}
         <div style={{ clear: 'both' }} />
       </div>
-
+{/* Contact Button */}
+      <Link
+        href={`/${locale}/contact`}
+        className="pixel-btn"
+        style={{
+          alignSelf: 'flex-end',
+          fontFamily: "'Press Start 2P', monospace",
+          fontSize: '0.55rem',
+        }}
+      >
+        {t.contact}
+      </Link>
       {/* Landscape Images */}
       <div className="flex gap-4 w-full">
         <div
@@ -114,18 +125,7 @@ export default function AboutPage({ params }) {
         </div>
       </div>
 
-      {/* Contact Button */}
-      <Link
-        href={`/${locale}/contact`}
-        className="pixel-btn"
-        style={{
-          alignSelf: 'flex-end',
-          fontFamily: "'Press Start 2P', monospace",
-          fontSize: '0.55rem',
-        }}
-      >
-        {t.contact}
-      </Link>
+      
 
     </main>
   )

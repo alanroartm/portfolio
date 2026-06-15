@@ -35,7 +35,8 @@ export default function ContactPage({ params }) {
   ]
 
   return (
-    <main className="min-h-screen flex flex-col px-6 py-8 gap-8 max-w-2xl mx-auto w-full">
+   <main className="min-h-screen flex flex-col py-8 gap-8 w-full" style={{ paddingLeft: '2%', paddingRight: '2%' }}>
+
 
       <Breadcrumb crumbs={[
         { label: 'Home', href: `/${locale}` },
